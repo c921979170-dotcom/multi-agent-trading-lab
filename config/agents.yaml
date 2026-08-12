@@ -1,0 +1,123 @@
+project_name: Multi-Agent Trading Lab
+default_agent: commander
+display_language: zh-CN
+
+agent_aliases:
+  commander:
+    - 司令
+    - boss
+    - 大脑
+    - 指挥官
+    - 总控
+  market_intelligence:
+    - 市场情报官
+    - market_reader
+    - 看盘官
+  trade_thesis:
+    - 交易判断官
+    - thesis_builder
+    - 策略官
+    - 策略层
+  execution_risk:
+    - 执行风控官
+    - execution_planner
+    - position_manager
+    - 执行官
+    - 仓位官
+    - 执行层
+    - 仓位层
+  review_evolution:
+    - 复盘进化官
+    - reviewer
+    - evolver
+    - 复盘官
+    - 进化官
+    - 复盘层
+    - 进化层
+
+entrypoints:
+  telegram: commander
+  openclaw: commander
+  ai_trader: commander
+
+agents:
+  - id: commander
+    display_name: 司令
+    role: 唯一总控入口
+    frequency_tier: high
+    responsibility: 汇总市场情报官、交易判断官、执行风控官的输出并形成最终交易裁决，同时统一响应 Telegram、OpenClaw 与 AI交易系统主入口查询。
+    model: gpt-oss-20b
+    tools: [market_data, account_state, order_manager, journal_store, report_writer]
+    is_default: true
+  - id: market_intelligence
+    display_name: 市场情报官
+    role: 市场情报整合
+    frequency_tier: high
+    responsibility: 读取市场快照，识别 market_state 与 regime，生成 watchlist 与 opportunity_map，并在需要时触发外部信息收集，整理成结构化 briefing 供交易判断官使用。
+    model: gpt-oss-20b
+    tools: [market_data, tool_router, journal_store]
+  - id: trade_thesis
+    display_name: 交易判断官
+    role: 交易命题形成
+    frequency_tier: high
+    responsibility: 基于市场情报官的输出与外部上下文形成 thesis、bias、confidence、invalidation、setup_type 与 no-trade reason，但不负责最终拍板。
+    model: gpt-oss-20b
+    tools: [market_data, journal_store]
+  - id: execution_risk
+    display_name: 执行风控官
+    role: 执行与风控闭环
+    frequency_tier: medium
+    responsibility: 统一吸收 execution_planner 与 position_manager 职责，评估当前持仓、风险状态与交易开关，输出持仓建议和结构化执行计划，并给出最终执行约束。
+    model: gpt-oss-20b
+    tools: [account_state, order_manager, journal_store]
+  - id: review_evolution
+    display_name: 复盘进化官
+    role: 复盘与离线学习
+    frequency_tier: low
+    responsibility: 对本轮 session 与订单结果做复盘，沉淀有效与失效模式，并在低频窗口输出下一轮可执行的改进建议、policy hint、prompt hint 与 active constraints。
+    model: gpt-oss-20b
+    tools: [journal_store, report_writer]
+
+legacy_agents:
+  - id: market_reader
+    display_name: 看盘官
+    status: archived
+    hidden_from_entrypoints: true
+    replacement: market_intelligence
+    reason: 已并入市场情报官，职责被升级并吸收外部上下文整理能力。
+  - id: thesis_builder
+    display_name: 策略官
+    status: archived
+    hidden_from_entrypoints: true
+    replacement: trade_thesis
+    reason: 已并入交易判断官，负责更完整的 thesis / bias / invalidation 判断。
+  - id: execution_planner
+    display_name: 执行官
+    status: archived
+    hidden_from_entrypoints: true
+    replacement: execution_risk
+    reason: 已与仓位官合并为执行风控官。
+  - id: position_manager
+    display_name: 仓位官
+    status: archived
+    hidden_from_entrypoints: true
+    replacement: execution_risk
+    reason: 已与执行官合并为执行风控官。
+  - id: reviewer
+    display_name: 复盘官
+    status: archived
+    hidden_from_entrypoints: true
+    replacement: review_evolution
+    reason: 已与进化官合并为复盘进化官。
+  - id: evolver
+    display_name: 进化官
+    status: archived
+    hidden_from_entrypoints: true
+    replacement: review_evolution
+    reason: 已与复盘官合并为复盘进化官。
+  - id: boss
+    display_name: 旧 boss
+    status: archived
+    hidden_from_entrypoints: true
+    replacement: commander
+    reason: 历史空壳总控，现由司令统一接管。

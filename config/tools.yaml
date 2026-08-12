@@ -1,0 +1,20 @@
+tool_policy:
+  mode: project_scoped
+  auto_discover: true
+  auto_install_whitelist: true
+  auto_register_for_agents: true
+  project_root_only: true
+  forbidden_paths: []
+whitelist_tools:
+  - market_data
+  - account_state
+  - order_manager
+  - journal_store
+  - report_writer
+  - sqlite
+  - yaml_config
+  - local_model_gateway
+  - openclaw_registry
+notes:
+  - 仅允许在当前项目域内自动发现、安装和注册白名单工具。
+  - 严禁把 OpenClaw、WSL 或 agent 基础设施写入外部项目目录。

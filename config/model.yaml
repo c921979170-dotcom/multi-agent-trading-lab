@@ -1,0 +1,34 @@
+default_model:
+  provider: vllm_openai_compatible
+  model_name: gpt-oss-20b
+  base_url_env: LOCAL_MODEL_BASE_URL
+  api_key_env: LOCAL_MODEL_API_KEY
+  timeout_seconds: 90
+
+providers:
+  ollama_native:
+    api_style: ollama
+    default_base_url: http://127.0.0.1:11434
+    models_endpoint: /api/tags
+    chat_endpoint: /api/chat
+  local_openai_compatible:
+    api_style: openai_compatible
+    default_base_url: http://127.0.0.1:11434/v1
+    models_endpoint: /models
+    chat_endpoint: /chat/completions
+  vllm_openai_compatible:
+    api_style: openai_compatible
+    default_base_url: http://127.0.0.1:8000/v1
+    models_endpoint: /models
+    chat_endpoint: /chat/completions
+
+fallback_policy:
+  allow_placeholder_reasoning: true
+  placeholder_message: 当前本地模型未就绪，系统将以降级模式继续运行。
+
+openclaw_mapping:
+  preferred_default_agent: commander
+  display_name: 司令
+  if_existing_default_agent_found: 映射为司令逻辑
+  legacy_aliases:
+    - boss

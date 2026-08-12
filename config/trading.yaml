@@ -1,0 +1,15 @@
+mode: demo
+project_name: Multi-Agent Trading Lab
+allowed_symbols: [BTC, ETH, SOL, AAVE]
+allowed_timeframes: [15m, 1h, 4h]
+session_interval_seconds: 900
+max_watchlist_size: 2
+max_open_positions: 2
+observe_only_when_missing_keys: true
+risk_policy:
+  max_risk_per_trade_pct: 1.0
+  max_total_exposure_pct: 30.0
+  prefer_no_trade_when_confidence_below: 0.62
+report_policy:
+  review_every_session: true
+  evolution_every_n_sessions: 4

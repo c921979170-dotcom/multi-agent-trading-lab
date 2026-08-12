@@ -1,0 +1,147 @@
+skill_policy:
+  refresh_hours: 6
+  whitelist:
+    - summarize
+    - telegram
+    - healthcheck
+    - session-logs
+    - memory-setup
+    - self-improving-agent
+    - self-reflection
+    - skill-finder-cn
+    - task-progress-report
+    - log-analyzer
+    - news-summary
+    - crypto-news
+    - openclaw-watchdog
+    - cost-report
+    - process-watch
+    - claw-skill-guard
+    - config-guardian
+  native_tool_capabilities:
+    - web_browsing
+    - web_search
+    - scheduled_jobs
+    - flow_nodes
+  global_guard_skills:
+    - claw-skill-guard
+    - config-guardian
+    - process-watch
+    - cost-report
+  blocked_recommendations:
+    - name: stock-watchlist
+      reason: 股票场景技能，不适合当前加密交易候选池。
+    - name: stock-watcher
+      reason: 会把项目拉向股票系统，超出本项目边界。
+    - name: tg
+      reason: 当前 Telegram 已有稳定入口，不需要再引入不清晰的 CLI 替代。
+    - name: automated-tweet-scheduler
+      reason: 与交易主链无关。
+    - name: slack
+      reason: 当前对外入口以 Telegram 为主，不进入交易主链。
+
+agents:
+  commander:
+    frequency_tier: high
+    responsibility: 汇总交易链核心输出并形成最终裁决，同时作为唯一对外查询入口。
+    required_capabilities:
+      - session_synthesis
+      - decision_explanation
+      - telegram_reporting
+      - task_visibility
+    native_capabilities:
+      - final_decision
+      - veto_control
+    required_skills:
+      - summarize
+      - telegram
+      - session-logs
+      - self-reflection
+      - task-progress-report
+    optional_skills:
+      - cost-report
+    capability_bindings:
+      session_synthesis: [summarize, session-logs]
+      decision_explanation: [summarize, self-reflection]
+      telegram_reporting: [telegram]
+      task_visibility: [session-logs, task-progress-report]
+  market_intelligence:
+    frequency_tier: high
+    responsibility: 形成 market_state、watchlist、opportunity_map，并在需要时整理外部上下文 briefing。
+    required_capabilities:
+      - market_scan
+      - watchlist_enrichment
+      - external_context_briefing
+    native_capabilities:
+      - market_scan
+    required_skills:
+      - summarize
+      - news-summary
+      - crypto-news
+    optional_skills:
+      - skill-finder-cn
+    capability_bindings:
+      watchlist_enrichment: [summarize]
+      external_context_briefing: [news-summary, crypto-news, summarize]
+  trade_thesis:
+    frequency_tier: high
+    responsibility: 基于市场情报与外部上下文形成可交易 / 不可交易命题。
+    required_capabilities:
+      - thesis_enrichment
+      - external_context_briefing
+      - self_critique
+    native_capabilities:
+      - structured_thesis
+    required_skills:
+      - summarize
+      - self-reflection
+      - news-summary
+      - crypto-news
+    optional_skills: []
+    capability_bindings:
+      thesis_enrichment: [summarize, news-summary, crypto-news]
+      external_context_briefing: [news-summary, crypto-news]
+      self_critique: [self-reflection]
+  execution_risk:
+    frequency_tier: medium
+    responsibility: 统一执行规划、仓位处置与风险边界输出。
+    required_capabilities:
+      - risk_guard
+      - execution_health
+      - order_visibility
+    native_capabilities:
+      - structured_execution
+      - position_assessment
+      - risk_guard
+      - order_visibility
+    required_skills:
+      - healthcheck
+      - log-analyzer
+    optional_skills:
+      - process-watch
+    capability_bindings:
+      execution_health: [healthcheck, log-analyzer]
+  review_evolution:
+    frequency_tier: low
+    responsibility: 复盘本轮 session 与交易结果，并形成下一轮约束与改进建议。
+    required_capabilities:
+      - review_summary
+      - long_horizon_summary
+      - self_improvement
+      - task_visibility
+    native_capabilities:
+      - session_review
+    required_skills:
+      - summarize
+      - session-logs
+      - self-reflection
+      - memory-setup
+      - self-improving-agent
+      - task-progress-report
+    optional_skills:
+      - cost-report
+    capability_bindings:
+      review_summary: [summarize, session-logs]
+      long_horizon_summary: [session-logs, task-progress-report, summarize]
+      self_improvement: [self-improving-agent, self-reflection, memory-setup]
+      task_visibility: [session-logs, task-progress-report]

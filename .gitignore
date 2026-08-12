@@ -1,0 +1,43 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_tmp/
+.coverage
+htmlcov/
+
+# Private runtime state
+db/
+data/
+logs/
+memory/
+reports/
+sessions/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.jsonl
+
+# Local integrations and copied upstream material
+from_okx_bot/
+.openclaw/
+openclaw_agent_setup.py
+models/
+*.bin
+*.safetensors
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
